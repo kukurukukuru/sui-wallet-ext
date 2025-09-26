@@ -26,6 +26,7 @@ function IndexPopup() {
   const [coins, setCoins] = useState<CoinStruct[]>([])
   const [coinsLoading, setCoinsLoading] = useState<boolean>(false)
   const [digestArr, setDigestArr] = useState<string[]>([])
+  const [txLoading, setTxLoading] = useState<boolean>(false)
 
   const coinsTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const coinsReqIdRef = useRef(0)
@@ -57,7 +58,7 @@ function IndexPopup() {
       }
 
       setAmount("")
-
+      setTxLoading(true)
       const tx = new Transaction()
 
       // create a new coin with balance 100, based on the coins used as gas payment
@@ -82,6 +83,8 @@ function IndexPopup() {
     } catch (error) {
       console.error("Transfer failed:", error)
       alert("Transfer failed: " + error.message)
+    } finally {
+      setTxLoading(false)
     }
   }, [amount, coins, digestArr])
 
@@ -148,7 +151,7 @@ function IndexPopup() {
       style={{
         padding: 16
       }}>
-      <h2>Sui 钱包扩展</h2>
+      <h2>Sui Wallet Ext</h2>
 
       <div style={{ marginBottom: 16 }}>
         <h3>Test</h3>
@@ -195,7 +198,7 @@ function IndexPopup() {
             borderRadius: "4px",
             cursor: "pointer"
           }}>
-          Native Transfer
+          Native Transfer {txLoading ? "..." : ""}
         </button>
       </div>
 
